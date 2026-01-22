@@ -1,0 +1,852 @@
+{
+  "info": {
+    "_postman_id": "aa439b7c-e8db-43fb-999e-8f22bcecffba",
+    "name": "Identity Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6215337"
+  },
+  "item": [
+    {
+      "name": "create User",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"usertest\",\r\n  \"password\": \"password123\",\r\n  \"firstName\": \"John\",\r\n  \"lastName\": \"Doe\",\r\n  \"dob\": \"1990-01-15\",\r\n  \"email\": \"testuser@example.com\",\r\n  \"phone\": \"123456789\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update User",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODM4NTk4NSwiaWF0IjoxNzY4MzgyMzg1LCJqdGkiOiJkZGRiZTU1Mi1lMmNjLTRlYzktYjU2NC1jNTE1MDE1YjczZGIiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.6l7oKwoJlh83QaenJsmJ1KG5Z16yDEUi8KjPPHc_qjFnu6LrkS1Xj9qLxa4GvH9Nv0YaqMdz3RQnp7l0QD5Y8Q",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"password\": \"12345\",\r\n    \"firstName\": \"test\",\r\n    \"lastName\": \"doe\",\r\n    \"dob\": \"1990-05-15\",\r\n    \"email\": \"admin1@example.com\",\r\n    \"phone\": \"0987654321\",\r\n    \"status\": \"ACTIVE\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/users/87a77e2d-ab28-4ce0-b26a-21aede038d63",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "users",
+            "87a77e2d-ab28-4ce0-b26a-21aede038d63"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete User",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJqYW5lNyIsImV4cCI6MTcxMDU2MDUzMywiaWF0IjoxNzEwNTU2OTMzLCJ1c2VySWQiOiJDdXN0b20ifQ.P5Hgm-lS5KruujlCiMUAWkT8HKuCj6GMSUjPuPGDivC_jotYtpS_dtSwtvK5unGnNu14msZhRL-fOjJ2AqsFgQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8083/identity/users/f1a9008b-9cd4-4355-95be-bbaec1925403",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "users",
+            "f1a9008b-9cd4-4355-95be-bbaec1925403"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get User by Id",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJqYW5lMTAiLCJleHAiOjE3MTExNzE4ODIsImlhdCI6MTcxMTE2ODI4Miwic2NvcGUiOiJVU0VSIn0.fIZ0-yTfzT_thtww0iBso8rmr3qmLp7RPiwVasROzeX3vjcI82AIhVRmF2HOo02arKN0XbTdXLp6qM7zN2k8Ig",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/identity/users/18bcec35-7021-4b3d-922d-e977f285ac2d",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "users",
+            "18bcec35-7021-4b3d-922d-e977f285ac2d"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get MyInfo",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMjg0NTAwMywiaWF0IjoxNzEyODQxNDAzLCJqdGkiOiJlYTA2NDI3YS1hN2JhLTRiM2QtYjY5NC1kNjE5YTZjODM4NzciLCJzY29wZSI6IlJPTEVfQURNSU4gUkVKRUNUX1BPU1QgQVBQUk9WRV9QT1NUIENSRUFURV9QT1NUIn0.EMScxP_fURoL2gT_pGONnP0sPhlzs9Gh-pEeVbbibz7onUU_OREaBOCXm83TmixZ69Yi8qTZ1Z_peqkaexDClA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/identity/users/my-info",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "users",
+            "my-info"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Users",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxNDg3MDEzNSwiaWF0IjoxNzE0ODcwMTE1LCJqdGkiOiI4NjI3YTFmNC1kYjJjLTRhOTQtODk2YS1iNjRmMGI5MmY5NGMiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.dcUH7Qa67rEmv4r4-HDCOvXyANXlzZpWAch7t6I5ZpnNCJgbeeMqYR5TLQR2DFE8XzyZc37axnGR3L01oDGJ4A",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/identity/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"admin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/identity/auth/token",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "auth",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "refresh Token",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxNDg3MDEwNCwiaWF0IjoxNzE0ODcwMDg0LCJqdGkiOiIxY2YzMzM3MS1lYWNiLTRkMzEtOTA5Zi0wYjY1ZGZlNzQyMGEiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.u07w93qbf8t47ljQzFNqfDTUdaHggK6bRAA4cutnDuQ548B38gD_PXKuHCGigzVjhJWz0W2ImWYZmhx9tJ-G4w\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/identity/auth/refresh",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "identity",
+            "auth",
+            "refresh"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "introspect token",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsInNjasd\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/identity/auth/introspect",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "auth",
+            "introspect"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "logout",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"token\": \"eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxNTI2NjAzNSwiaWF0IjoxNzE1MjYyNDM1LCJqdGkiOiJhNDg2YzI5OC1mYzU1LTQ1MmEtOTI3MS0xMzRlMzA2ZjI0Y2IiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.00d2mLpFTnZICKqlVYiRJBP0zOdzRk6XJRVb_RWgQtaf6_bmj43zGWKMEzpz2ZzkwBMRz4hTLLFCdh4uBMzNXw\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/identity/auth/logout",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create Permission",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMTg4NjY2NCwiaWF0IjoxNzExODgzMDY0LCJzY29wZSI6IiJ9.8Pfh79dv-QZqlE9pLKIucRF-4fGqDba0S28ZRvtHN8R98vKoCHY89ZRcmhjl-nEA02dbCV59a3IhEIk0QOcWLQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"REJECT_POST\",\r\n    \"description\": \"Reject a post\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/identity/permissions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "permissions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Permissions",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMTg4NjY2NCwiaWF0IjoxNzExODgzMDY0LCJzY29wZSI6IiJ9.8Pfh79dv-QZqlE9pLKIucRF-4fGqDba0S28ZRvtHN8R98vKoCHY89ZRcmhjl-nEA02dbCV59a3IhEIk0QOcWLQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/identity/permissions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "permissions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete permission",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMTgwMDA4MiwiaWF0IjoxNzExNzk2NDgyLCJzY29wZSI6IiJ9.hxJ_MtsDqXJRtZXwVF7jgVFRjHzll2daoaRBwPi8TR3A-ztbCzG247BR6cG4s-QduMEaFuhGdQb8VSYwX7gI6g",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/identity/permissions/CREATE_DATA",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "permissions",
+            "CREATE_DATA"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create Role",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMTg4NjY2NCwiaWF0IjoxNzExODgzMDY0LCJzY29wZSI6IiJ9.8Pfh79dv-QZqlE9pLKIucRF-4fGqDba0S28ZRvtHN8R98vKoCHY89ZRcmhjl-nEA02dbCV59a3IhEIk0QOcWLQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"USER\",\r\n    \"description\": \"User role\",\r\n    \"permissions\" : [\"CREATE_POST\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/identity/roles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "roles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Roles",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMTg4NjY2NCwiaWF0IjoxNzExODgzMDY0LCJzY29wZSI6IiJ9.8Pfh79dv-QZqlE9pLKIucRF-4fGqDba0S28ZRvtHN8R98vKoCHY89ZRcmhjl-nEA02dbCV59a3IhEIk0QOcWLQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8082/identity/roles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "roles"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete Role",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJkZXZ0ZXJpYS5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTcxMTgwMDA4MiwiaWF0IjoxNzExNzk2NDgyLCJzY29wZSI6IiJ9.hxJ_MtsDqXJRtZXwVF7jgVFRjHzll2daoaRBwPi8TR3A-ztbCzG247BR6cG4s-QduMEaFuhGdQb8VSYwX7gI6g",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"USER\",\r\n    \"description\": \"User role\",\r\n    \"permissions\" : [\"READ_DATA\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8082/identity/roles/ADMIN",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8082",
+          "path": [
+            "identity",
+            "roles",
+            "ADMIN"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Jobs",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "create Job",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODQ3Mjk3MiwiaWF0IjoxNzY4NDY5MzcyLCJqdGkiOiJiMmFiMWI1Zi1iZTQzLTQ5MTAtYmJlMy00MWNhZDdiZDcxYjUiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.w8Hu9OIjgjaEcJxQYysjNCjRYRnBq6TXyr8yADi-i0MhyczScWtaI0fHe-HqHhjCxIKAElmR5IJybkxooC33EA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Java Backend Developer\",\r\n  \"description\": \"Build APIs with Spring Boot\",\r\n  \"region\": \"HCM\",\r\n  \"salary\": 2500,\r\n  \"status\": \"OPEN\",\r\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"Oracle\"],\r\n  \"expiryDate\": \"2026-02-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/jobs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "jobs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update Job",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Java Backend Developer (Senior)\",\r\n  \"description\": \"Build APIs with Spring Boot + Security\",\r\n  \"region\": \"HCM\",\r\n  \"salary\": 3000,\r\n  \"status\": \"OPEN\",\r\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"Spring Security\", \"Oracle\"],\r\n  \"expiryDate\": \"2026-03-01\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/jobs/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "jobs",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Job by ID",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODUzNTU3OSwiaWF0IjoxNzY4NTMxOTc5LCJqdGkiOiI0M2Q1YjE0YS0zNTgyLTQxNjEtOThmMi1hN2ZiMDJlMDU1YzkiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.0ddxyLlwmVAw2S5ZxQyEfAyGoYkc4U3oFDsBkyvMg2x9fHxL3bdiGMdv2WkOxdN3hJ8Tkpf_IpeiYZBIsPrSew",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Java Backend Developer\",\r\n  \"description\": \"Build APIs with Spring Boot\",\r\n  \"region\": \"HCM\",\r\n  \"salary\": 2500,\r\n  \"status\": \"OPEN\",\r\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"Oracle\"],\r\n  \"expiryDate\": \"2026-02-01\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/jobs/8e419a0e-eed2-4e63-a451-e9c3481456d7",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "jobs",
+            "8e419a0e-eed2-4e63-a451-e9c3481456d7"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create Industry",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODU1MTc1MCwiaWF0IjoxNzY4NTQ4MTUwLCJqdGkiOiJjZmExMjZhZi1lMDBkLTRkYzktYmU1My01YTk4MWZkNTE3ZmUiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.iSj_IxOea9nbFnXXHFrcXweRPZssdwDvmzummOSVxr5BA18vjTviQeUoLLhALJX25a9BbYywlku2hBgYlbP9jg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n    \"name\": \"Backend Java\", \r\n    \"parentId\": \"a78ba65e-6672-4b7e-a26f-79d28dca963d\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/industries",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "industries"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Industries",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODU1MTc1MCwiaWF0IjoxNzY4NTQ4MTUwLCJqdGkiOiJjZmExMjZhZi1lMDBkLTRkYzktYmU1My01YTk4MWZkNTE3ZmUiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.iSj_IxOea9nbFnXXHFrcXweRPZssdwDvmzummOSVxr5BA18vjTviQeUoLLhALJX25a9BbYywlku2hBgYlbP9jg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8083/identity/industries",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "industries"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Industry tree",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODU1MTc1MCwiaWF0IjoxNzY4NTQ4MTUwLCJqdGkiOiJjZmExMjZhZi1lMDBkLTRkYzktYmU1My01YTk4MWZkNTE3ZmUiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.iSj_IxOea9nbFnXXHFrcXweRPZssdwDvmzummOSVxr5BA18vjTviQeUoLLhALJX25a9BbYywlku2hBgYlbP9jg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8083/identity/industries/tree",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "industries",
+            "tree"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update Industry",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODU1MTc1MCwiaWF0IjoxNzY4NTQ4MTUwLCJqdGkiOiJjZmExMjZhZi1lMDBkLTRkYzktYmU1My01YTk4MWZkNTE3ZmUiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.iSj_IxOea9nbFnXXHFrcXweRPZssdwDvmzummOSVxr5BA18vjTviQeUoLLhALJX25a9BbYywlku2hBgYlbP9jg",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n    \"name\": \"Front end ReactJS\", \r\n    \"parentId\": \"a78ba65e-6672-4b7e-a26f-79d28dca963d\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/industries/096e38e1-c34e-4bcc-973a-365adea5a099",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "industries",
+            "096e38e1-c34e-4bcc-973a-365adea5a099"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "search Job",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJjb2Rldi5jb20iLCJzdWIiOiJhZG1pbiIsImV4cCI6MTc2ODU1NzYyMSwiaWF0IjoxNzY4NTU0MDIxLCJqdGkiOiJiZWEwY2FjNC00NjM3LTRmMDgtYTZmMy00NTBiOGI1YjE4NTQiLCJzY29wZSI6IlJPTEVfQURNSU4ifQ.w_DE8tSa4qrhmbb8lDGJc6U8D3H6V_gyUk5EsgwJdJ312IFY3gAs8HW6ELRndoC2DbbW0QNQENsF92HK5f7mgw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Java Backend Developer\",\r\n  \"description\": \"Build APIs with Spring Boot\",\r\n  \"region\": \"HCM\",\r\n  \"salary\": 2500,\r\n  \"status\": \"OPEN\",\r\n  \"requiredSkills\": [\"Java\", \"Spring Boot\", \"Oracle\"],\r\n  \"expiryDate\": \"2026-02-01\"\r\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8083/identity/jobs/search?industryId=46fc014b-e388-4d04-8bf4-bad9fe7949ed&q=Pront end&region=HCM",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8083",
+          "path": [
+            "identity",
+            "jobs",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "industryId",
+              "value": "46fc014b-e388-4d04-8bf4-bad9fe7949ed"
+            },
+            {
+              "key": "q",
+              "value": "Pront end",
+              "type": "text"
+            },
+            {
+              "key": "region",
+              "value": "HCM",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

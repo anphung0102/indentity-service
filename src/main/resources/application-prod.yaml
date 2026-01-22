@@ -1,0 +1,17 @@
+server:
+  port: 8084
+
+spring:
+  datasource:
+    url: ${DBMS_CONNECTION:jdbc:oracle:thin:@localhost:1522/FREEPDB1}
+    driverClassName: "oracle.jdbc.OracleDriver"
+    password: ${DBMS_PASSWORD:oracle}
+    username: ${DBMS_USERNAME:system}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.OracleDialect
+
+jwt:
+  valid-duration: 7200 # in second
+  refreshable-duration: 72000 # in seconds

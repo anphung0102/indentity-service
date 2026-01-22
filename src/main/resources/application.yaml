@@ -1,0 +1,21 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /identity
+
+spring:
+  datasource:
+    url: ${DBMS_CONNECTION:jdbc:oracle:thin:@localhost:1522/FREEPDB1}
+    driverClassName: "oracle.jdbc.OracleDriver"
+    password: ${DBMS_PASSWORD:oracle}
+    username: ${DBMS_USERNAME:system}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.OracleDialect
+    show-sql: true
+
+jwt:
+  signerKey: "1TjXchw5FloESb63Kc+DFhTARvpWL4jUGCwfGWxuG5SIf/1y/LgJxHnMqaF6A/ij"
+  valid-duration: 3600 # in second
+  refreshable-duration: 36000 # in seconds
